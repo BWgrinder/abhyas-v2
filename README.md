@@ -1,36 +1,37 @@
-# ABHYAS V2 — Your Exams. Decoded.
+# ABHYAS — Your Exams. Decoded.
 
-A first beta for turning a student's supplied syllabus and school material into a revision overview.
+A Streamlit beta for syllabus-led exam preparation.
 
-## Features in this beta
-- Board, grade, subject and exam metadata (board-neutral workflow)
-- Paste an examination portion
-- Upload multiple text-based PDF, DOCX and TXT files
-- Extract numbered questions using transparent heuristics
-- Match supplied chapter/topic headings to extracted questions
-- Show evidence-based topic priority labels
-- Identify possible text-similar questions
-- Generate starter practice prompts from detected topics
-- Download a plain-text analysis summary
-
-## Important limitations
-- This is a beta, not a reliable exam prediction system.
-- It does not contain a verified curriculum database for every board, grade and subject.
-- Topic priority is based on matching supplied material, not exam probability.
-- Scanned/image-only PDFs are not OCR processed.
-- Question extraction and similarity matching are heuristic and require testing against real papers.
-- No AI API is connected in this version; generated prompts are templates, not model-generated board-specific questions.
-- Uploaded documents are processed in the current Streamlit session and are not intentionally saved to a student account by this app.
+## Features
+- Board, grade, subject and assessment selection.
+- Paste an examination portion and upload multiple PDF, DOCX or TXT files.
+- Extract question-like content from text-based documents.
+- Compare source questions using a transparent lexical similarity signal.
+- Topic priority index expressed as a relative evidence percentage (not exam probability).
+- Optional AI-generated practice questions and curriculum research using the OpenAI Responses API with web search.
+- Downloadable analysis and practice reports.
 
 ## Run locally
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy on Streamlit Community Cloud
-1. Push `app.py`, `requirements.txt` and `README.md` to the root of a GitHub repository.
-2. In Streamlit Community Cloud, create an app from that repository.
-3. Set the branch to `main` and main file path to `app.py`.
+## Enable AI generation and web research
 
-Do not commit API keys, passwords, private student documents or credentials.
+Add an `OPENAI_API_KEY` secret to Streamlit Community Cloud. Keep the key out of GitHub and never paste it into source code. The app uses the Responses API and the built-in web search tool. API usage may incur charges. A parent/guardian should manage any API account and billing for a developer under 18.
+
+Example Streamlit secret (do not commit a real key):
+
+```toml
+OPENAI_API_KEY = "your-api-key-here"
+```
+
+## Current beta limitations
+- PDF extraction requires selectable text; scanned PDFs need OCR.
+- Question segmentation and similarity are heuristic and should be reviewed.
+- Priority percentages compare evidence in the supplied material. They are not probabilities that a topic will appear in an exam.
+- Curriculum research and AI question generation are disabled until an API key is configured.
+- AI-generated questions must be checked against the teacher's exact portion and official board resources.
+- This version does not save uploaded student documents to an account.
